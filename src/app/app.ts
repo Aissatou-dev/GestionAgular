@@ -1,9 +1,13 @@
 import { Component, signal } from '@angular/core';
-import { RouterOutlet } from '@angular/router';
+import { FormulaireAjout } from './composents/formulaire-ajout/formulaire-ajout';
+import { NavBar } from './composents/nav-bar/nav-bar';
+import { Produits } from './composents/produits/produits';
+import{ RouterOutlet }from "@angular/router";
+
 
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet],
+  imports: [FormulaireAjout, NavBar, Produits, RouterOutlet],
   templateUrl: './app.html',
   styleUrl: './app.css'
 })
