@@ -4,5 +4,6 @@ export interface Produit {
   actif: boolean;
   description: string;
   categorie: string;
+  prix: number;
   stock: number;
 }

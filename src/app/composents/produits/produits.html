@@ -30,12 +30,13 @@
                     <th scope="col">Actif</th>
                     <th scope="col">Categorie</th>
                     <th scope="col">Stock</th>
+                    <th scope="col">Prix</th>
                     <th scope="col">Description</th>
                     <th scope="col"> Action</th>
                 </tr>
             </thead>
-            <tbody>
-                    @for (produit of produits; track produit.id) {
+            <tbody class="text-center">
+                    @for (produit of produits(); track produit.id) {
                         <tr>
                             <td>{{ produit.id }}</td>
                             <td>{{ produit.nom }}</td>
@@ -64,15 +65,20 @@
                                         <span class="badge bg-success-subtle border-success">{{produit.stock}}</span>
                                     }
                                }</td>
+                               <td>{{ produit.prix}}</td>
                             <td>{{ produit.description }}</td>
                             <td class="d-flex gap-2">
-                                <a routerLink="/modifier/{{produit.id}}" class="btn btn-secondary me-2">
+                               
+                                <button (click)="modifierProduit(produit.id)">
                                     <i class="bi bi-pencil"></i>
-                                </a>
-                                <button (click)="supprimerProduit(produit)" class="btn btn-danger" >
-                                    <i class="bi bi-trash"></i>
                                 </button>
-                                <a routerLink="/details/{{produit.id}}" class="btn btn-primary"><i class="bi bi-eye"></i></a>
+                                 <button (click)="suprimerProduit(produit.id)" class="btn btn-danger" >
+                                    <i class="bi bi-trash"></i>
+                                     
+                                </button>
+                                <button (click)="detailProduit(produit.id)" class="btn btn-primary">
+                                    <i class="bi bi-eye"></i>
+                                </button>
                             </td>
                         </tr>
                     }  

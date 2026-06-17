@@ -1,3 +1,51 @@
-<div class="text-center">
-    <h2 class="btn btn-primary mt-4">Details produits</h2>
+@if(detailProduit){
+
+<div class="container mt-4">
+  <div class="card shadow-sm">
+    <div class="card-header bg-primary text-white">
+      <h3 class="mb-0">Détails du produit</h3>
+    </div>
+    <div class="card-body">
+      <h2 class="text-primary">{{ detailProduit.nom }}</h2>
+      <hr>
+      <p>
+        <strong>Description :</strong> {{ detailProduit.description }}</p>
+      <p>
+        <strong>Catégorie :</strong>
+        <span class="badge bg-secondary"> {{ detailProduit.categorie }}</span>
+      </p>
+      <p>
+        <strong>Prix :</strong>
+        <span class="text-success fw-bold"> {{ detailProduit.prix }} FCFA</span>
+      </p>
+      <p>
+        <strong>Stock :</strong>
+        @if(detailProduit.stock > 0){
+          <span class="badge bg-success"> {{ detailProduit.stock }} disponible(s)</span>
+        } @else {
+          <span class="badge bg-danger"> Rupture de stock</span>
+        }
+      </p>
+      <p>
+        <strong>Etat :</strong>
+        @if(detailProduit.actif){
+          <span class="badge bg-success"> Actif</span>
+        } @else {
+          <span class="badge bg-warning text-dark"> Inactif</span>
+        }
+      </p>
+    </div>
+    <div class="card-footer d-flex justify-content-between">
+      <button routerLink="/produit" class="btn btn-primary">Retour</button>
+      <button routerLink="/modifier/{{detailProduit.id}}" class="btn btn-warning">Modifier</button>
+    </div>
+  </div>
 </div>
+}
+@else{
+<div class="container mt-4">
+  <div class="alert alert-danger">
+    Produit introuvable
+  </div>
+</div>
+}

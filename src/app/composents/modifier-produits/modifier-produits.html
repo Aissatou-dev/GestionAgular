@@ -1,3 +1,53 @@
-<div class="text-center">
-    <h2 class="btn btn-primary mt-4">Modifier produit</h2>
+<div class="text-center mt-4">
+    <h1 class="btn btn-primary w-50">Modifier produit</h1>
+</div>
+
+<div class="container-fluid py-4">
+    <form class="col-md-6 bg-light p-4 rounded shadow mx-auto" (ngSubmit)="modifierProduit()">
+        <div class="mb-3">
+            <label for="nom" class="form-label">Nom du produit</label>
+            <input type="text" class="form-control" id="nom" placeholder="Entrer le nom du produit" [(ngModel)]="produitAmodifier!.nom" name="nom">
+        </div>
+
+        <div class="mb-3">
+            <label for="prix" class="form-label">Prix</label>
+            <input type="number" class="form-control" id="prix" placeholder="Entrer le prix du produit" [(ngModel)]="produitAmodifier!.prix" name="prix">
+        </div>
+
+        <div class="mb-3">
+            <label for="stock" class="form-label">Stock</label>
+            <input  type="number"  class="form-control"  id="stock"  placeholder="Entrer le stock du produit"  [(ngModel)]="produitAmodifier!.stock"
+             name="stock">
+        </div>
+
+        <div class="mb-3">
+            <label for="actif" class="form-label">Actif</label>
+            <select class="form-select" id="actif" [(ngModel)]="produitAmodifier!.actif" name="actif">
+                <option [ngValue]="true">true</option>
+                <option [ngValue]="false">false</option>
+            </select>
+        </div>
+        <div class="mb-3">
+            <label for="categorie" class="form-label">Categorie</label>
+            <select class="form-select" id="categorie" [(ngModel)]="produitAmodifier!.categorie" name="categorie">
+                <option value="">Sélectionner une catégorie</option>
+                @for(categorie of categories; track categorie){
+                    <option [value]="categorie">
+                        {{ categorie }}
+                    </option>
+                }
+            </select>
+        </div>
+
+        <div class="mb-3">
+            <label for="description" class="form-label">Description</label>
+            <textarea class="form-control"id="description" rows="3"placeholder="Entrer la description du produit"
+                [(ngModel)]="produitAmodifier!.description"name="description"></textarea>
+        </div>
+
+        <a routerLink="/produits" class="btn btn-danger">Annuler </a>
+
+        <button class="btn btn-primary ms-2" type="submit"> Modifier</button>
+
+    </form>
 </div>
